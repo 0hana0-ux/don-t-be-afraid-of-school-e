@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Don't Be Afraid of School! - Forest Elementary School</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky: #74C0FC;
+      --sky-light: #E7F5FF;
+      --mint: #63E6BE;
+      --mint-dark: #20C997;
+      --yellow: #FFE066;
+      --yellow-dark: #FCC419;
+      --coral: #FF8787;
+      --coral-dark: #FA5252;
+      --cream: #FFF9DB;
+      --text: #2B3A42;
+      --white: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background:
+        linear-gradient(135deg, rgba(231, 245, 255, 0.48) 0%, rgba(255, 249, 219, 0.48) 100%),
+        url('school-bg.png') center / cover no-repeat fixed,
+        linear-gradient(135deg, var(--sky-light) 0%, var(--cream) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 16px;
+    }
+
+    h1, h2, h3, h4, .fredoka { font-family: 'Fredoka', sans-serif; }
+
+    .app-container {
+      width: 100%;
+      max-width: 880px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(4px);
+      border-radius: 28px;
+      box-shadow: 0 18px 42px rgba(43, 58, 66, 0.18);
+      border: 4px solid var(--sky);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 640px;
+    }
+
+    /* Header */
+    header {
+      background: var(--sky);
+      color: var(--white);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .logo-area { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .logo-title { font-size: 1.35rem; text-shadow: 1px 2px 0 rgba(0,0,0,0.15); }
+    .school-badge {
+      background: var(--yellow);
+      color: var(--text);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .status-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      background: rgba(255,255,255,0.92);
+      color: var(--text);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+
+    /* Main Content */
+    main { flex: 1; padding: 24px; display: flex; flex-direction: column; }
+
+    /* Mung Teacher Guide Box */
+    .guide-box {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--cream);
+      border: 3px solid var(--yellow-dark);
+      border-radius: 22px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+    .mung-wrap {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      background: var(--white);
+      border: 3px solid var(--mint-dark);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    .mung-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .mung-fallback {
+      font-size: 2.8rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      background: var(--yellow);
+    }
+    .guide-text h3 { color: #D9480F; font-size: 1.18rem; margin-bottom: 4px; }
+    .guide-sub {
+      display: inline-block;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.78rem;
+      background: #E6FCF5;
+      color: #087F5B;
+      padding: 2px 9px;
+      border-radius: 10px;
+      font-weight: 800;
+      margin-left: 6px;
+    }
+    .guide-text p { font-size: 0.98rem; line-height: 1.5; }
+
+    /* Stepper */
+    .step-stepper {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .step-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      background: #F1F3F5;
+      color: #868E96;
+    }
+    .step-pill.active {
+      background: var(--mint);
+      color: var(--text);
+      border: 2px solid var(--mint-dark);
+    }
+    .step-pill.done {
+      background: var(--sky-light);
+      color: #1971C2;
+    }
+
+    /* Start Screen */
+    .start-screen {
+      text-align: center;
+      margin: auto;
+      max-width: 540px;
+      padding: 12px 0;
+    }
+    .start-mung-hero {
+      width: 136px;
+      height: 136px;
+      margin: 0 auto 14px;
+      border-radius: 30px;
+      overflow: hidden;
+      border: 4px solid var(--yellow-dark);
+      background: var(--cream);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+    .start-mung-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .start-screen h1 { font-size: 2.1rem; color: #1971C2; margin-bottom: 8px; }
+    .slogan {
+      background: var(--mint);
+      color: var(--text);
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-weight: 800;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+    }
+    .input-group { margin: 16px auto; max-width: 320px; }
+    .input-group input {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 1.1rem;
+      border: 3px solid var(--sky);
+      border-radius: 16px;
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      outline: none;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      padding: 11px 22px;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: transform 0.15s;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.12);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn-primary { background: var(--coral); color: var(--white); }
+    .btn-mint { background: var(--mint); color: var(--text); }
+    .btn-yellow { background: var(--yellow); color: var(--text); }
+    .btn-sky { background: var(--sky); color: var(--white); }
+    .btn-gray { background: #E9ECEF; color: var(--text); font-size: 0.9rem; padding: 8px 14px; }
+
+    /* Hub Grid */
+    .day-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .day-card {
+      background: var(--white);
+      border: 3px solid var(--sky);
+      border-radius: 20px;
+      padding: 18px 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 132px;
+    }
+    .day-card:hover { transform: translateY(-4px); border-color: var(--coral); background: var(--sky-light); }
+    .day-card.completed { border-color: var(--mint-dark); background: #E6FCF5; }
+    .day-badge {
+      display: inline-block;
+      background: var(--sky);
+      color: var(--white);
+      font-family: 'Fredoka', sans-serif;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      margin-bottom: 10px;
+      width: fit-content;
+    }
+    .day-card.completed .day-badge { background: var(--mint-dark); }
+    .day-card h3 { font-size: 1.28rem; margin-bottom: 12px; }
+    .star-status { font-weight: 800; color: #F08C00; font-size: 0.95rem; }
+
+    /* Pre-Learning Box */
+    .learn-box {
+      background: #F8FBFF;
+      border: 3px solid var(--sky);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .school-map-wrap {
+      text-align: center;
+      margin-top: 10px;
+    }
+    .school-map-wrap img {
+      width: 100%;
+      max-width: 520px;
+      border-radius: 18px;
+      border: 3px solid var(--mint-dark);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    /* Storybook Page Viewer */
+    .storybook-card {
+      background: linear-gradient(180deg, #FFFDF7 0%, #FFF9DB 100%);
+      border: 3px solid var(--yellow-dark);
+      border-radius: 22px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.05);
+    }
+    .story-topic-tag {
+      display: inline-block;
+      background: var(--mint);
+      color: var(--text);
+      font-family: 'Fredoka', sans-serif;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      margin-bottom: 14px;
+    }
+    .story-illustration {
+      font-size: 4.2rem;
+      margin: 6px 0 14px;
+      line-height: 1.1;
+    }
+    .story-body {
+      font-size: 1.12rem;
+      line-height: 1.7;
+      color: var(--text);
+      max-width: 580px;
+      margin: 0 auto 18px;
+    }
+    .story-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .story-dots {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .story-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #DEE2E6;
+      cursor: pointer;
+    }
+    .story-dot.active {
+      background: var(--coral);
+      transform: scale(1.25);
+    }
+
+    .comic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .comic-panel {
+      background: var(--white);
+      border: 2px solid #D0EBFF;
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .panel-title {
+      font-family: 'Fredoka', sans-serif;
+      color: #1971C2;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    .panel-emoji { font-size: 2rem; margin-bottom: 6px; }
+    .panel-text { font-size: 0.94rem; line-height: 1.45; }
+
+    /* Quiz Area */
+    .quiz-card {
+      background: #F8F9FA;
+      border-radius: 20px;
+      padding: 20px;
+      border: 2px solid #DEE2E6;
+    }
+    .quiz-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .quiz-q { font-size: 1.16rem; font-weight: 800; margin-bottom: 14px; line-height: 1.5; }
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+    .option-btn {
+      background: var(--white);
+      border: 2px solid var(--sky);
+      border-radius: 14px;
+      padding: 13px 16px;
+      text-align: left;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+      font-family: 'Nunito', sans-serif;
+    }
+    .option-btn:hover { background: var(--sky-light); border-color: #1971C2; }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      font-weight: 800;
+      display: none;
+      line-height: 1.5;
+    }
+    .feedback-correct { background: #D3F9D8; color: #2B8A3E; border: 2px solid #51CF66; }
+    .feedback-wrong { background: #FFE3E3; color: #C92A2A; border: 2px solid #FF8787; }
+
+    /* Hint Drawer */
+    .hint-drawer {
+      margin-top: 14px;
+      padding: 14px;
+      background: var(--white);
+      border: 2px dashed var(--sky);
+      border-radius: 16px;
+      text-align: center;
+      display: none;
+    }
+    .hint-drawer img {
+      width: 100%;
+      max-width: 380px;
+      border-radius: 12px;
+    }
+
+    /* Records */
+    .record-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .badge-item {
+      background: var(--cream);
+      border: 2px solid var(--yellow-dark);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+    .badge-item.locked { opacity: 0.45; filter: grayscale(1); }
+
+    footer {
+      text-align: center;
+      padding: 12px;
+      font-size: 0.82rem;
+      color: #868E96;
+      background: #F8F9FA;
+      border-top: 1px solid #E9ECEF;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <div class="logo-area">
+        <span style="font-size:1.5rem;">🏫</span>
+        <span class="logo-title fredoka">Don't Be Afraid of School!</span>
+        <span class="school-badge">Forest Elementary School</span>
+      </div>
+      <div class="status-bar" id="statusBar" style="display:none;">
+        <span class="pill" id="userNameDisplay">Explorer: Student 1</span>
+        <span class="pill" id="starCountDisplay">⭐ 0 / 5</span>
+        <button class="btn btn-yellow" style="padding:6px 13px; font-size:0.88rem;" onclick="showRecords()">🏆 My Progress</button>
+      </div>
+    </header>
+
+    <main id="mainContent"></main>
+
+    <footer>
+      Forest Elementary School • "See and Follow the Rules" with Mung Teacher
+    </footer>
+  </div>
+
+  <script>
+    const MUNG_IMG = "mung-teacher.jpg";
+    const SCHOOL_MAP_IMG = "school-map-6f-e.png"; // Updated for English version
+
+    function renderMungAvatar(sizeClass = "mung-wrap") {
+      return `
+        <div class="${sizeClass}">
+          <img src="${MUNG_IMG}" alt="Mung Teacher" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="mung-fallback" style="display:none;">🐶</div>
+        </div>
+      `;
+    }
+
+    const curriculum = [
+      {
+        day: 1,
+        title: "Exploring the School",
+        badgeName: "6-Floor Map Master",
+        badgeIcon: "🗺️",
+        guideIntro: "Hi! I'm Mung Teacher, your 1st-grade homeroom teacher 🐶 First, look carefully at our school map from the 1st floor to the 6th floor, then take the 10-question quiz!",
+        preLearnType: "schoolMap",
+        preLearnSummary: "Explore the 1st to 6th floor guide to see where each classroom and special room is!",
+        floorsBackup: [
+          { title: "6th Floor", emoji: "🍱", text: "6th Grade Classroom & Cafeteria" },
+          { title: "5th Floor", emoji: "🔬", text: "5th Grade Classroom & Science Room" },
+          { title: "4th Floor", emoji: "🎤", text: "4th Grade Classroom & Auditorium" },
+          { title: "3rd Floor", emoji: "🏀", text: "3rd Grade Classroom & Gym" },
+          { title: "2nd Floor", emoji: "🎨", text: "2nd Grade Classroom & Art Room" },
+          { title: "1st Floor", emoji: "🎹", text: "1st Grade Classroom & Music Room" }
+        ],
+        quizzes: [
+          {
+            q: "Which floor is the '1st Grade Classroom' where our 1st graders study?",
+            options: ["1st Floor", "2nd Floor", "3rd Floor", "4th Floor"],
+            answer: 0,
+            correctMsg: "Correct! The 1st Grade Classroom and Music Room are on the 1st Floor.",
+            wrongMsg: "Not quite! The 1st Grade Classroom is on the 1st Floor. Try again!"
+          },
+          {
+            q: "Which floor is the 'Music Room' where we play the piano and sing songs?",
+            options: ["1st Floor", "2nd Floor", "3rd Floor", "4th Floor"],
+            answer: 0,
+            correctMsg: "Ding-dong! The Music Room is right next to the 1st Grade Classroom on the 1st Floor!",
+            wrongMsg: "Think about the 1st floor on the map! The Music Room is on the 1st Floor."
+          },
+          {
+            q: "Which floor has the '2nd Grade Classroom' and the 'Art Room' for drawing?",
+            options: ["1st Floor", "2nd Floor", "3rd Floor", "5th Floor"],
+            answer: 1,
+            correctMsg: "You got it! The 2nd Grade Classroom and Art Room are together on the 2nd Floor.",
+            wrongMsg: "It is on the same floor as the 2nd Grade Classroom! Pick the 2nd Floor."
+          },
+          {
+            q: "Which floor has the '3rd Grade Classroom' and the 'Gym' for ball games?",
+            options: ["2nd Floor", "3rd Floor", "4th Floor", "6th Floor"],
+            answer: 1,
+            correctMsg: "Awesome! The 3rd Grade Classroom and Gym are on the 3rd Floor!",
+            wrongMsg: "Since it is the 3rd grade floor, it is the 3rd Floor! Try again."
+          },
+          {
+            q: "Which floor has the '4th Grade Classroom' and the big 'Auditorium' for school events?",
+            options: ["3rd Floor", "4th Floor", "5th Floor", "6th Floor"],
+            answer: 1,
+            correctMsg: "Correct! The 4th Grade Classroom and Auditorium are on the 4th Floor.",
+            wrongMsg: "Look for the 4th Floor, right alongside the 4th Grade Classroom!"
+          },
+          {
+            q: "Which floor has the '5th Grade Classroom' and the 'Science Room' for experiments?",
+            options: ["3rd Floor", "4th Floor", "5th Floor", "6th Floor"],
+            answer: 2,
+            correctMsg: "Ding-dong! The 5th Grade Classroom and Science Room are on the 5th Floor!",
+            wrongMsg: "Check the 5th Floor where the 5th Grade Classroom is located!"
+          },
+          {
+            q: "Which floor is the 'Cafeteria' where we eat delicious lunch?",
+            options: ["2nd Floor", "4th Floor", "5th Floor", "6th Floor"],
+            answer: 3,
+            correctMsg: "Perfect! The 6th Grade Classroom and Cafeteria are at the top on the 6th Floor!",
+            wrongMsg: "The Cafeteria is on the highest floor, the 6th Floor. Try again!"
+          },
+          {
+            q: "Which of the following rooms is on the '2nd Floor'?",
+            options: ["Music Room", "Art Room", "Auditorium", "Cafeteria"],
+            answer: 1,
+            correctMsg: "Right! The 2nd Floor has the 2nd Grade Classroom and the Art Room.",
+            wrongMsg: "The 2nd Floor has the Art Room with paint palettes and brushes!"
+          },
+          {
+            q: "Which of the following rooms is on the '3rd Floor'?",
+            options: ["1st Grade Classroom", "Gym", "Science Room", "Cafeteria"],
+            answer: 1,
+            correctMsg: "Great job! The 3rd Floor has the 3rd Grade Classroom and the Gym.",
+            wrongMsg: "The Gym with basketballs and soccer balls is on the 3rd Floor!"
+          },
+          {
+            q: "Which of the following rooms is on the '6th Floor'?",
+            options: ["2nd Grade Classroom", "Auditorium", "Science Room", "Cafeteria"],
+            answer: 3,
+            correctMsg: "Hooray! You answered all 10 questions! You know our school map inside out!",
+            wrongMsg: "The 6th Floor has the 6th Grade Classroom and the Cafeteria!"
+          }
+        ]
+      },
+      {
+        day: 2,
+        title: "Learning School Life",
+        badgeName: "School Life Pro",
+        badgeIcon: "🎒",
+        guideIntro: "School life is much easier when you know the daily routine! Read the short storybook page by page, then take the 10-question quiz.",
+        preLearnType: "storybook",
+        preLearnSummary: "Read Jiwoo and Mung Teacher's daily school life storybook to the end!",
+        storyPages: [
+          {
+            topic: "Morning Time · Indoor Shoes & Greetings",
+            emoji: "🌅👟",
+            text: "When Jiwoo arrived at school in the morning, he took off his outdoor shoes at the shoe locker and put on clean indoor shoes. Entering the classroom, he greeted Mung Teacher and his friends brightly: 'Good morning!'"
+          },
+          {
+            topic: "Using Lockers · Organizing Your Bag",
+            emoji: "🗄️🎒",
+            text: "At his desk, Jiwoo first took out his planner, pencil case, and textbook. Then he placed his empty backpack neatly inside his numbered locker and closed the door all the way."
+          },
+          {
+            topic: "Class Time · Sitting Neatly",
+            emoji: "✏️🙋",
+            text: "When the class bell rang, Jiwoo sat upright in his seat and looked at Mung Teacher. Whenever he wanted to speak or ask a question, he raised his hand quietly and waited for his turn."
+          },
+          {
+            topic: "Break Time · Getting Ready for Next Class",
+            emoji: "⏰🚻",
+            text: "During break time, Jiwoo used the restroom first and drank a sip of water. Back at his desk, he set out the textbook and supplies for the next class so he felt calm and ready."
+          },
+          {
+            topic: "Lunchtime · Cafeteria & Cleaning Up",
+            emoji: "🧼🍱",
+            text: "At lunchtime, Jiwoo washed his hands with soap and lined up politely behind his friends. After finishing his meal with gratitude, he returned his tray and left his spot clean."
+          }
+        ],
+        quizzes: [
+          {
+            q: "What should you do first at the shoe locker before entering the classroom in the morning?",
+            options: [
+              "Put your outdoor shoes in the locker and change into indoor shoes.",
+              "Run into the classroom wearing muddy outdoor sneakers.",
+              "Leave your shoes in the middle of the hallway.",
+              "Climb on top of the shoe locker to wait for a friend."
+            ],
+            answer: 0,
+            correctMsg: "Correct! Changing into indoor shoes keeps our classroom clean and neat.",
+            wrongMsg: "Always change into your indoor shoes at the shoe locker before entering!"
+          },
+          {
+            q: "What is the best way to organize your backpack and desk in the morning?",
+            options: [
+              "Hang your bag on the chair and take nothing out.",
+              "Take out your planner and pencil case, then put your bag inside your locker.",
+              "Drop your backpack and coat onto the classroom floor.",
+              "Put your backpack inside a classmate's locker without asking."
+            ],
+            answer: 1,
+            correctMsg: "Perfect! Putting your backpack in your locker keeps the aisles safe so nobody trips.",
+            wrongMsg: "After taking out your supplies, put your backpack neatly into your own locker!"
+          },
+          {
+            q: "What is an important rule when using your locker?",
+            options: [
+              "Close the locker door completely after taking out your things.",
+              "Leave the locker door wide open and run down the hall.",
+              "Open another classmate's locker without permission.",
+              "Store leftover milk or snacks inside your locker."
+            ],
+            answer: 0,
+            correctMsg: "Right! Closing your locker door keeps classmates from bumping into it.",
+            wrongMsg: "An open locker door can bump into someone walking by. Always close it!"
+          },
+          {
+            q: "What should you do when the bell rings for class to start?",
+            options: [
+              "Sit neatly in your seat and look at the teacher to get ready.",
+              "Keep playing tag with friends in the hallway.",
+              "Stand up and play with toys at the back of the room.",
+              "Put your head down on the desk and go to sleep."
+            ],
+            answer: 0,
+            correctMsg: "Ding-dong! Sitting nicely in your seat when the bell rings is wonderful!",
+            wrongMsg: "When the bell rings, return to your seat and get ready to learn."
+          },
+          {
+            q: "When is the best time to use the restroom?",
+            options: [
+              "Use the restroom and wash your hands during break time.",
+              "Hold it during break and run out right as the class bell rings.",
+              "Sprint at full speed down the hallway to the restroom.",
+              "Splash water around and play in the restroom."
+            ],
+            answer: 0,
+            correctMsg: "Great job! Going to the restroom during break helps you focus during class.",
+            wrongMsg: "Walk to the restroom during break time so you are ready when class begins!"
+          },
+          {
+            q: "What should you put on your desk before break time ends?",
+            options: [
+              "The textbook and pencil case needed for the next class.",
+              "Snack wrappers and toys spread all over the desk.",
+              "Books from the previous class dropped on the floor.",
+              "Nothing at all—just leave everything messy."
+            ],
+            answer: 0,
+            correctMsg: "Awesome! Preparing your next textbook early makes starting class easy!",
+            wrongMsg: "Set out your next textbook before break ends so you feel ready and confident!"
+          },
+          {
+            q: "What must you do before eating lunch in the cafeteria?",
+            options: [
+              "Wash your hands cleanly with soap and water.",
+              "Grab your spoon right away without washing your hands.",
+              "Push past classmates to get into the cafeteria first.",
+              "Run around the cafeteria holding your lunch tray."
+            ],
+            answer: 0,
+            correctMsg: "Correct! Clean hands keep you healthy while enjoying your lunch.",
+            wrongMsg: "Always wash your hands with soap before eating! Try again."
+          },
+          {
+            q: "How should you behave while waiting in line for lunch?",
+            options: [
+              "Stand calmly in line behind the person in front of you.",
+              "Cut in front of your best friend in line.",
+              "Shout and fool around while receiving food.",
+              "Drop food you don't like onto the floor."
+            ],
+            answer: 0,
+            correctMsg: "Wonderful! Waiting patiently in line shows great manners.",
+            wrongMsg: "With hot food around, always wait politely in line without cutting!"
+          },
+          {
+            q: "What should you do after finishing your lunch?",
+            options: [
+              "Return your tray and utensils neatly and leave your table clean.",
+              "Leave your dirty tray sitting on the cafeteria table.",
+              "Pour leftover soup onto a friend's tray.",
+              "Run out leaving chairs pushed everywhere."
+            ],
+            answer: 0,
+            correctMsg: "You got it! Cleaning up after yourself makes you a super 1st grader!",
+            wrongMsg: "Practice returning your tray and keeping your eating area tidy!"
+          },
+          {
+            q: "What is the right way to go home at the end of the school day?",
+            options: [
+              "Pack your planner and bag, say goodbye to your teacher, and go home safely.",
+              "Leave your backpack at school and walk home empty-handed.",
+              "Leave trash stuffed inside your desk drawer.",
+              "Run out of the classroom without saying goodbye."
+            ],
+            answer: 0,
+            correctMsg: "Hooray! You passed all 10 School Life questions! You are amazing!",
+            wrongMsg: "Pack your bag carefully, say goodbye to your teacher, and head home safely!"
+          }
+        ]
+      },
+      {
+        day: 3,
+        title: "Practicing Conversations",
+        badgeName: "Brave Conversation Star",
+        badgeIcon: "💬",
+        guideIntro: "Let's practice speaking kindly to teachers and friends! Read the 5-page storybook first, then try the 10-question quiz.",
+        preLearnType: "storybook",
+        preLearnSummary: "Learn warm expressions for greeting, chatting, asking for help, apologizing, and asking questions!",
+        storyPages: [
+          {
+            topic: "Greeting Your Teacher Brightly",
+            emoji: "👋🏫",
+            text: "When Jiwoo saw Mung Teacher at the classroom door in the morning, he looked up with a big smile and said, 'Good morning, Teacher!' Mung Teacher smiled right back and welcomed him warmly."
+          },
+          {
+            topic: "Chatting Kindly with Friends",
+            emoji: "😊👫",
+            text: "During break time, a new classmate looked a little shy. Jiwoo walked over and said, 'Hi! I'm Jiwoo. Would you like to draw together?' Soon, the two became wonderful friends."
+          },
+          {
+            topic: "Asking for Help & Saying Thank You",
+            emoji: "🤝🖍️",
+            text: "During craft time, Jiwoo couldn't open his glue cap. He asked his desk partner, 'Excuse me, could you help me open this glue cap?' When his partner helped, Jiwoo smiled and said, 'Thank you so much!'"
+          },
+          {
+            topic: "Apologizing Sincerely",
+            emoji: "💛🌷",
+            text: "While walking, Jiwoo accidentally bumped a friend's pencil case onto the floor. Instead of running away, Jiwoo said, 'Oh, I'm sorry! Let me help pick it up. Are you okay?'"
+          },
+          {
+            topic: "Raising Your Hand to Ask Questions",
+            emoji: "🙋💡",
+            text: "While writing in his planner, Jiwoo saw a word he didn't know. He raised his hand quietly, and when Mung Teacher called on him, he asked clearly, 'Teacher, how do you read this word?'"
+          }
+        ],
+        quizzes: [
+          {
+            q: "What is the best greeting when you see your homeroom teacher in the morning?",
+            options: [
+              "Make eye contact and say brightly, 'Good morning, Teacher!'",
+              "Look down at the floor and walk past without saying a word.",
+              "Pull on the teacher's sleeve and shout, 'Hey!'",
+              "Pretend you didn't see the teacher and run inside."
+            ],
+            answer: 0,
+            correctMsg: "Correct! Making eye contact and greeting brightly is wonderful!",
+            wrongMsg: "Say 'Good morning, Teacher!' politely whenever you meet your teacher!"
+          },
+          {
+            q: "What is a friendly way to start talking to a new classmate?",
+            options: [
+              "Smile and say, 'Hi! I'm Jiwoo from Class 1-5. Let's play together!'",
+              "Say grumpily, 'Don't come near my desk!'",
+              "Take the toy your classmate is playing with without asking.",
+              "Laugh and call your classmate a silly nickname."
+            ],
+            answer: 0,
+            correctMsg: "Awesome! Introducing yourself with a smile helps you make friends quickly!",
+            wrongMsg: "Saying hello and sharing your name warmly is the best way to make friends!"
+          },
+          {
+            q: "How should you ask a classmate to borrow a red crayon during art class?",
+            options: [
+              "Ask politely, 'If you're done with the red crayon, may I borrow it for a moment?'",
+              "Grab the crayon off your classmate's desk without saying anything.",
+              "Shout, 'Give me that red crayon right now!'",
+              "Bang on the desk angrily if they are still using it."
+            ],
+            answer: 0,
+            correctMsg: "Perfect! Always ask permission kindly before using someone else's things.",
+            wrongMsg: "Even with close friends, always ask politely before borrowing!"
+          },
+          {
+            q: "What should you always say after a friend helps you or lends you something?",
+            options: [
+              "Smile and say, 'Thank you for helping me!'",
+              "Turn around and walk away without speaking.",
+              "Say, 'Well, you were supposed to help me anyway!'",
+              "Toss the borrowed item back onto their desk."
+            ],
+            answer: 0,
+            correctMsg: "Ding-dong! Saying 'Thank you!' makes your friend feel happy too.",
+            wrongMsg: "Remember to show gratitude by saying 'Thank you!' whenever someone helps!"
+          },
+          {
+            q: "What is the best thing to say if you accidentally bump into a friend in the hallway?",
+            options: [
+              "Say, 'Oh, I'm sorry! Did you get hurt? Are you okay?'",
+              "Get angry and say, 'Why didn't you watch where you were going!'",
+              "Run away because you feel embarrassed.",
+              "Pretend nothing happened and look the other way."
+            ],
+            answer: 0,
+            correctMsg: "Wonderful! Saying sorry first and checking if your friend is okay shows true kindness.",
+            wrongMsg: "Before blaming anyone, say 'I'm sorry, are you okay?' right away!"
+          },
+          {
+            q: "What should you do if you accidentally get a little paint on a friend's notebook?",
+            options: [
+              "Say, 'I'm really sorry! Let's wipe it off together with a tissue.'",
+              "Lie and say you didn't do it.",
+              "Hide your friend's notebook inside a drawer.",
+              "Laugh at the paint stain."
+            ],
+            answer: 0,
+            correctMsg: "Correct! Apologizing honestly and helping clean up takes real courage!",
+            wrongMsg: "When we make a mistake, apologizing sincerely and helping fix it is best."
+          },
+          {
+            q: "How should you ask a question if you don't understand something during class?",
+            options: [
+              "Raise your hand quietly and say, 'Teacher, could you explain that one more time?'",
+              "Jump out of your seat and run up to the teacher's desk.",
+              "Start crying because you feel shy about not knowing.",
+              "Keep talking loudly to the friend next to you."
+            ],
+            answer: 0,
+            correctMsg: "You got it! Raising your hand and waiting for your turn is super polite.",
+            wrongMsg: "Raise your hand first and wait for the teacher to call on you!"
+          },
+          {
+            q: "How should you ask the teacher for help carrying a heavy box of classroom supplies?",
+            options: [
+              "'Teacher, this box is a bit heavy for me. Could you please help me?'",
+              "'Teacher, this is too heavy so you have to carry all of it!'",
+              "Sit down on the hallway floor without saying a word.",
+              "Kick the box across the floor."
+            ],
+            answer: 0,
+            correctMsg: "Great job! Asking politely when something is too heavy keeps you safe.",
+            wrongMsg: "Don't struggle alone—ask your teacher politely for help!"
+          },
+          {
+            q: "How should you behave while a classmate is speaking or presenting in front of the class?",
+            options: [
+              "Look at your classmate and listen quietly until they finish.",
+              "Interrupt them and shout, 'You're wrong!'",
+              "Chat and fool around with your neighbor.",
+              "Mock the way your classmate is talking."
+            ],
+            answer: 0,
+            correctMsg: "Ding-dong! Listening carefully is a very important part of good conversation!",
+            wrongMsg: "Show respect by listening quietly without interrupting while others speak."
+          },
+          {
+            q: "What is the best way to say goodbye at dismissal time?",
+            options: [
+              "Say brightly, 'Goodbye, Teacher! See you tomorrow, friends!'",
+              "Run out the door without saying goodbye to anyone.",
+              "Tap a friend's backpack and run away.",
+              "Slam the classroom door shut behind you."
+            ],
+            answer: 0,
+            correctMsg: "Hooray! You completed all 10 Conversation questions! You're a true Conversation Star!",
+            wrongMsg: "Saying a cheerful goodbye makes coming back to school tomorrow even happier!"
+          }
+        ]
+      },
+      {
+        day: 4,
+        title: "Handling Situations",
+        badgeName: "Calm Problem Solver",
+        badgeIcon: "🦸",
+        guideIntro: "Don't worry if something unexpected happens at school! Read the 5-page storybook to learn what to do, then take the 10-question quiz.",
+        preLearnType: "storybook",
+        preLearnSummary: "Read 5 stories about missing supplies, urgent phone calls, feeling sick, and more!",
+        storyPages: [
+          {
+            topic: "I Forgot My Textbook",
+            emoji: "📚👀",
+            text: "When Jiwoo opened his bag for class, his textbook was still at home! Instead of crying, he raised his hand and told Mung Teacher. Mung Teacher let Jiwoo share a book with his desk partner."
+          },
+          {
+            topic: "I Don't Have a Pencil or Eraser",
+            emoji: "✏️🧽",
+            text: "Jiwoo opened his pencil case and saw no pencil or eraser inside. He asked calmly, 'Teacher, I forgot my pencil and eraser. May I borrow some?' Mung Teacher lent him extras from the class cup."
+          },
+          {
+            topic: "I Need to Call Mom",
+            emoji: "📞🏫",
+            text: "Jiwoo's after-school schedule changed, so he needed to call his mom. Instead of leaving the school gate alone, he told Mung Teacher and safely called Mom using the school office phone."
+          },
+          {
+            topic: "My Stomach Hurts or I Got Hurt",
+            emoji: "🏥🩹",
+            text: "During PE class, Jiwoo tripped and scraped his knee. He didn't hide it—he told his teacher right away and went to the nurse's office for gentle care and a bandage."
+          },
+          {
+            topic: "When You Briefly Lose Your Way",
+            emoji: "🧭🐶",
+            text: "Walking back from a special room, Jiwoo wasn't sure which way his classroom was. He asked a nearby teacher, 'Excuse me, could you show me the way to Class 1-5?' and got back safely."
+          }
+        ],
+        quizzes: [
+          {
+            q: "What should you do first if you accidentally left your textbook at home?",
+            options: [
+              "Tell your teacher so you can share with your partner or use an extra copy.",
+              "Put your head down and cry during the whole lesson.",
+              "Run outside the school gate by yourself to go get it.",
+              "Secretly take a classmate's book and pretend it is yours."
+            ],
+            answer: 0,
+            correctMsg: "Correct! Telling your teacher honestly is the best way to solve it.",
+            wrongMsg: "Don't cry or leave school—just tell your teacher and you'll get help right away!"
+          },
+          {
+            q: "What should you do if you have no pencil or eraser in your pencil case?",
+            options: [
+              "Ask your teacher politely, 'May I borrow a pencil and eraser?'",
+              "Refuse to study and fool around during class.",
+              "Take a pencil from a friend's case without asking.",
+              "Pick up broken pencil lead from the floor to write with."
+            ],
+            answer: 0,
+            correctMsg: "Perfect! Your teacher can lend you extra supplies from the classroom.",
+            wrongMsg: "Stay calm and ask your teacher if you can borrow a pencil and eraser!"
+          },
+          {
+            q: "What must you do when you borrow an eraser from a friend?",
+            options: [
+              "Use it carefully and return it with a smile and 'Thank you!'",
+              "Break pieces off the eraser for fun.",
+              "Keep it in your own pencil case and take it home.",
+              "Blow eraser crumbs onto your friend's desk."
+            ],
+            answer: 0,
+            correctMsg: "Right! Treat borrowed things with extra care and always give them back.",
+            wrongMsg: "Always take good care of a friend's item and return it politely!"
+          },
+          {
+            q: "What is the safe thing to do if you urgently need to call your mom or dad?",
+            options: [
+              "Tell your homeroom teacher so you can call safely from the school office.",
+              "Walk out the front school gate alone to look for a payphone.",
+              "Stay silent and worry all day until dismissal.",
+              "Run around the classroom shouting during a lesson."
+            ],
+            answer: 0,
+            correctMsg: "Awesome! Whenever you need to call home, tell your teacher first.",
+            wrongMsg: "Never leave the school grounds alone! Ask your teacher to help you call."
+          },
+          {
+            q: "What should you do if you suddenly get a stomachache or fever at school?",
+            options: [
+              "Tell your teacher how you feel and visit the nurse's office.",
+              "Ignore the pain and keep running around the playground.",
+              "Hide under your desk without telling anyone.",
+              "Only tell a friend and walk home by yourself."
+            ],
+            answer: 0,
+            correctMsg: "Ding-dong! Never hide pain—tell your teacher and go to the nurse's office.",
+            wrongMsg: "Holding in pain can make you feel worse. Tell your teacher right away!"
+          },
+          {
+            q: "What is the right thing to do if you fall during break and your knee bleeds a little?",
+            options: [
+              "Let a teacher know and go to the nurse's office to clean and bandage it.",
+              "Rub dirty hands over the scrape.",
+              "Hide the scrape and keep running.",
+              "Wrap it in a tissue and sit next to the trash can."
+            ],
+            answer: 0,
+            correctMsg: "Great job! Cleaning a scrape properly at the nurse's office keeps it safe.",
+            wrongMsg: "Tell your teacher so the school nurse can clean and bandage your knee!"
+          },
+          {
+            q: "What should you do if you get confused about where your classroom is after using the restroom?",
+            options: [
+              "Ask a nearby teacher, 'Could you help me find Class 1-5, please?'",
+              "Sit in a corner of the hallway and cry.",
+              "Sprint up and down all the stairs looking for your room.",
+              "Walk into a random classroom and sit in an empty chair."
+            ],
+            answer: 0,
+            correctMsg: "Correct! Every teacher at school is happy to help guide you back to class.",
+            wrongMsg: "Just tell a nearby teacher your class name and they will gladly show you the way!"
+          },
+          {
+            q: "What should you do if you accidentally spill water or soup on the cafeteria floor?",
+            options: [
+              "Warn nearby friends so nobody slips and ask a teacher for help cleaning up.",
+              "Pretend it wasn't you and run away quickly.",
+              "Stomp and slide in the puddle for fun.",
+              "Blame the classmate standing next to you."
+            ],
+            answer: 0,
+            correctMsg: "Wonderful! Letting others know quickly prevents friends from slipping.",
+            wrongMsg: "Spills can cause falls—warn others and ask for help wiping it up!"
+          },
+          {
+            q: "Where should you wait if your parents are running a few minutes late at pickup time?",
+            options: [
+              "Wait calmly in the safe designated school area or with your teacher.",
+              "Walk out toward the busy street alone to look for them.",
+              "Get into a stranger's car if they offer you a ride.",
+              "Hide behind the playground without telling anyone."
+            ],
+            answer: 0,
+            correctMsg: "You got it! Never walk out to the street alone—stay safely inside school.",
+            wrongMsg: "If your parents are late, stay in the safe school waiting area or tell a teacher!"
+          },
+          {
+            q: "What is the most important mindset when an unexpected problem happens at school?",
+            options: [
+              "Stay calm and ask your teacher or a trusted adult for help.",
+              "Try dangerous things to fix it completely by yourself.",
+              "Scream and throw things out of frustration.",
+              "Keep everything a secret and never ask for help."
+            ],
+            answer: 0,
+            correctMsg: "Hooray! You solved all 10 Situation questions! You are a Calm Problem Solver!",
+            wrongMsg: "Whenever you face a tricky situation, stay calm and ask a teacher for help!"
+          }
+        ]
+      },
+      {
+        day: 5,
+        title: "Learning School Rules",
+        badgeName: "School Safety Guardian",
+        badgeIcon: "🛡️",
+        guideIntro: "It's the final DAY 5! Read Mung Teacher's 5-page storybook 'See and Follow the Rules,' then take the 10-question safety quiz!",
+        preLearnType: "storybook",
+        preLearnSummary: "Check the important rules for hallways, the cafeteria, the classroom, and class time!",
+        storyPages: [
+          {
+            topic: "Hallways & Stairs · Walk, Don't Run",
+            emoji: "🚶‍♂️🛑",
+            text: "Running in hallways or on stairs can make you crash into friends coming around the corner. Jiwoo always walks calmly on the right side of the hallway."
+          },
+          {
+            topic: "Cafeteria · No Cutting in Line",
+            emoji: "🍚✨",
+            text: "Everyone in the cafeteria is hungry and waiting for a tasty lunch. Jiwoo never cuts in front of friends—he waits patiently for his turn in line."
+          },
+          {
+            topic: "Classroom · Use Indoor Voices",
+            emoji: "🤫🌸",
+            text: "The classroom is a shared space where many friends learn together. Jiwoo never shouts or screams indoors; he speaks in a gentle indoor voice."
+          },
+          {
+            topic: "Class Time · Stay Seated",
+            emoji: "🪑📖",
+            text: "When the class bell rings, Jiwoo stays seated instead of wandering around. He keeps all four chair legs on the floor and listens carefully to the teacher."
+          },
+          {
+            topic: "See and Follow the Rules · Safety Guardian",
+            emoji: "🛡️🐶",
+            text: "Walking in halls, no cutting in line, quiet indoor voices, and staying seated! Because Jiwoo kept these rules, Mung Teacher awarded him the 'School Safety Guardian' badge!"
+          }
+        ],
+        quizzes: [
+          {
+            q: "What is the most important safety rule when moving through school hallways?",
+            options: [
+              "Walk calmly on the right side and never run.",
+              "Race your friends down the hallway to see who is fastest.",
+              "Run with your eyes closed and arms stretched out.",
+              "Kick a ball down the middle of the hallway."
+            ],
+            answer: 0,
+            correctMsg: "Correct! Walking instead of running keeps everyone in the hallway safe.",
+            wrongMsg: "Running in the hallway causes crashes and injuries! Always walk."
+          },
+          {
+            q: "What is the safe way to go up and down the stairs?",
+            options: [
+              "Walk one step at a time while holding the handrail.",
+              "Jump down two or three stairs at once.",
+              "Slide down the stair banister.",
+              "Push the person in front of you to go faster."
+            ],
+            answer: 0,
+            correctMsg: "Perfect! Stairs require extra care—take one step at a time.",
+            wrongMsg: "Never jump or push on stairs! Walk carefully one step at a time."
+          },
+          {
+            q: "What rule must we follow when lining up for lunch in the cafeteria?",
+            options: [
+              "Wait your turn in line without cutting in front of anyone.",
+              "Sneak into the middle of the line next to your friend.",
+              "Push classmates out of the way to eat sooner.",
+              "Run around the cafeteria instead of standing in line."
+            ],
+            answer: 0,
+            correctMsg: "Wonderful! Waiting your turn shows respect and fairness—no cutting allowed!",
+            wrongMsg: "Cutting in line is unfair and unsafe. Always wait your turn politely!"
+          },
+          {
+            q: "How should you carry your lunch tray in the cafeteria?",
+            options: [
+              "Hold the tray with both hands, look ahead, and walk slowly.",
+              "Hold the tray with one hand while joking around.",
+              "Run with your tray to find a seat quickly.",
+              "Walk while looking backward over your shoulder."
+            ],
+            answer: 0,
+            correctMsg: "Right! Holding your tray with both hands prevents hot soup from spilling.",
+            wrongMsg: "Use both hands, watch where you are going, and walk slowly!"
+          },
+          {
+            q: "How should you talk with classmates inside the classroom?",
+            options: [
+              "Use a gentle indoor voice without shouting or screaming.",
+              "Yell across the classroom to call your friend.",
+              "Sing loudly right next to someone who is studying.",
+              "Bang loudly on the desk to make noise."
+            ],
+            answer: 0,
+            correctMsg: "Ding-dong! Using indoor voices helps everyone feel comfortable in class.",
+            wrongMsg: "Keep your voice gentle inside the classroom so everyone can focus!"
+          },
+          {
+            q: "What is the proper behavior while the teacher is teaching during class time?",
+            options: [
+              "Sit neatly in your seat and pay attention to the teacher.",
+              "Get out of your seat and wander around the room.",
+              "Tip your chair backward on two legs.",
+              "Walk over to a friend's desk to chat."
+            ],
+            answer: 0,
+            correctMsg: "Awesome! Staying seated and listening well makes you a wonderful student!",
+            wrongMsg: "During class time, stay seated in your chair and listen carefully!"
+          },
+          {
+            q: "How should you use scissors and pencils safely during class?",
+            options: [
+              "Use them carefully at your desk, and hand scissors handle-first.",
+              "Run around the classroom holding sharp pencils or scissors.",
+              "Point scissors toward a classmate's face as a joke.",
+              "Toss school supplies up in the air and catch them."
+            ],
+            answer: 0,
+            correctMsg: "Great job! Pointed supplies must always be handled with care.",
+            wrongMsg: "Pencils and scissors are tools, not toys! Use them safely at your seat."
+          },
+          {
+            q: "What is the safe way to open and close classroom doors?",
+            options: [
+              "Check if anyone is behind the door and open or close it slowly using the handle.",
+              "Push the door hard so it slams loudly.",
+              "Put your fingers inside the door hinge gap.",
+              "Dash through a door that is already closing."
+            ],
+            answer: 0,
+            correctMsg: "Correct! Opening and closing doors gently protects fingers and friends.",
+            wrongMsg: "Slamming doors can pinch fingers or startle friends. Open and close slowly!"
+          },
+          {
+            q: "What should you be extra careful about on rainy days when floors are wet?",
+            options: [
+              "Take small, slow steps so you don't slip and fall.",
+              "Slide across wet floors as if you are ice skating.",
+              "Spin your umbrella around while walking down the hall.",
+              "Run fast through the school entrance."
+            ],
+            answer: 0,
+            correctMsg: "You got it! Wet floors are slippery, so walking slowly keeps you safe.",
+            wrongMsg: "Never run or slide on wet floors—walk carefully with small steps!"
+          },
+          {
+            q: "What happens at our school when everyone follows Mung Teacher's 'See and Follow the Rules'?",
+            options: [
+              "Our school becomes a safe, caring, and happy place where nobody gets hurt.",
+              "Our school becomes noisy and unsafe with no rules.",
+              "Classmates argue and feel uncomfortable.",
+              "School becomes a scary place to visit."
+            ],
+            answer: 0,
+            correctMsg: "Hooray! You completed all 5 DAYS! You are now a true Forest Elementary School star!",
+            wrongMsg: "When we all follow the rules together, school becomes safe and joyful for everyone!"
+          }
+        ]
+      }
+    ];
+
+    let state = JSON.parse(localStorage.getItem("forestSchoolStateEnV2")) || {
+      studentName: "",
+      completedDays: []
+    };
+
+    function saveState() {
+      localStorage.setItem("forestSchoolStateEnV2", JSON.stringify(state));
+    }
+
+    const mainEl = document.getElementById("mainContent");
+    const statusBar = document.getElementById("statusBar");
+
+    function init() {
+      if (!state.studentName) {
+        renderStartScreen();
+      } else {
+        updateHeader();
+        renderHub();
+      }
+    }
+
+    function updateHeader() {
+      statusBar.style.display = "flex";
+      document.getElementById("userNameDisplay").textContent = `Explorer: ${state.studentName}`;
+      document.getElementById("starCountDisplay").textContent = `⭐ ${state.completedDays.length} / 5`;
+    }
+
+    function renderStartScreen() {
+      statusBar.style.display = "none";
+      mainEl.innerHTML = `
+        <div class="start-screen">
+          <div class="start-mung-hero">
+            <img src="${MUNG_IMG}" alt="Mung Teacher" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=mung-fallback>🐶</div>';" />
+          </div>
+          <h1>Don't Be Afraid of School!</h1>
+          <div class="slogan">From an unfamiliar school to excitement, and from fear to confidence</div>
+          <p style="line-height:1.6; color:#495057;">
+            Hi! I'm <strong>Mung Teacher</strong>, the 1st-grade homeroom teacher at <strong>Forest Elementary School</strong>.<br/>
+            Learn first with "See and Follow the Rules," then build your confidence with fun quizzes!
+          </p>
+          <div class="input-group">
+            <input type="text" id="nameInput" placeholder="e.g., Student 1" value="Student 1" maxlength="16" />
+          </div>
+          <button class="btn btn-primary" onclick="startAdventure()">Start Adventure 🚀</button>
+        </div>
+      `;
+    }
+
+    function startAdventure() {
+      const val = document.getElementById("nameInput").value.trim();
+      state.studentName = val || "Student 1";
+      saveState();
+      updateHeader();
+      renderHub();
+    }
+
+    function renderHub() {
+      updateHeader();
+      const cardsHtml = curriculum.map(item => {
+        const done = state.completedDays.includes(item.day);
+        return `
+          <div class="day-card ${done ? 'completed' : ''}" onclick="openDay(${item.day})">
+            <div>
+              <span class="day-badge">DAY ${item.day}</span>
+              <h3>${item.title}</h3>
+            </div>
+            <div class="star-status">${done ? '⭐ Completed!' : '☆ Start Learning'}</div>
+          </div>
+        `;
+      }).join("");
+
+      mainEl.innerHTML = `
+        <div class="guide-box">
+          ${renderMungAvatar()}
+          <div class="guide-text">
+            <h3>Mung Teacher <span class="guide-sub">1st Grade Homeroom · See and Follow the Rules</span></h3>
+            <p>Welcome, <strong>${state.studentName}</strong>! <strong>"What adventure shall we go on today?"</strong></p>
+          </div>
+        </div>
+        <div class="day-grid">${cardsHtml}</div>
+      `;
+    }
+
+    let currentDay = null;
+    let storyPageIdx = 0;
+    let quizStepIdx = 0;
+
+    function openDay(dayNum) {
+      currentDay = curriculum.find(d => d.day === dayNum);
+      storyPageIdx = 0;
+      quizStepIdx = 0;
+      renderPreLearn();
+    }
+
+    function renderStepper(phase) {
+      return `
+        <div class="step-stepper">
+          <span class="step-pill ${phase === 'learn' ? 'active' : 'done'}">Step 1: Learn First</span>
+          <span class="step-pill ${phase === 'practice' ? 'active' : ''}">Step 2: Check-Up Quiz</span>
+          <span class="step-pill">Step 3: Earn Stars & Badges</span>
+        </div>
+      `;
+    }
+
+    function renderPreLearn() {
+      let learnBodyHtml = "";
+
+      if (currentDay.preLearnType === "schoolMap") {
+        const backupCards = currentDay.floorsBackup.map(f => `
+          <div class="comic-panel">
+            <div class="panel-title">🏢 ${f.title}</div>
+            <div class="panel-emoji">${f.emoji}</div>
+            <div class="panel-text">${f.text}</div>
+          </div>
+        `).join("");
+
+        learnBodyHtml = `
+          <p style="margin-bottom:12px; font-weight:800; color:#1864AB;">${currentDay.preLearnSummary}</p>
+          <div class="school-map-wrap">
+            <img src="${SCHOOL_MAP_IMG}" alt="6-Floor Elementary School Map"
+                 onerror="this.style.display='none'; document.getElementById('mapFallbackGrid').style.display='grid';" />
+          </div>
+          <div id="mapFallbackGrid" class="comic-grid" style="display:none;">
+            ${backupCards}
+          </div>
+        `;
+      } else {
+        const pages = currentDay.storyPages;
+        const page = pages[storyPageIdx];
+        const dotsHtml = pages.map((_, i) => `
+          <span class="story-dot ${i === storyPageIdx ? 'active' : ''}" onclick="goStoryPage(${i})"></span>
+        `).join("");
+
+        learnBodyHtml = `
+          <p style="margin-bottom:12px; font-weight:800; color:#1864AB;">${currentDay.preLearnSummary}</p>
+          <div class="storybook-card">
+            <div class="story-topic-tag">${page.topic}</div>
+            <div class="story-illustration">${page.emoji}</div>
+            <p class="story-body">${page.text}</p>
+            <div class="story-nav">
+              <button class="btn btn-gray" onclick="prevStoryPage()" ${storyPageIdx === 0 ? 'disabled' : ''}>← Previous</button>
+              <div class="story-dots">${dotsHtml}</div>
+              <button class="btn btn-mint" onclick="nextStoryPage()" ${storyPageIdx === pages.length - 1 ? 'disabled' : ''}>Next Page →</button>
+            </div>
+          </div>
+        `;
+      }
+
+      mainEl.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h2 style="color:#1971C2;">DAY ${currentDay.day}. ${currentDay.title}</h2>
+          <button class="btn btn-gray" onclick="renderHub()">← Home</button>
+        </div>
+        ${renderStepper("learn")}
+        <div class="guide-box">
+          ${renderMungAvatar()}
+          <div class="guide-text">
+            <h3>Mung Teacher's Lesson</h3>
+            <p>${currentDay.guideIntro}</p>
+          </div>
+        </div>
+        <div class="learn-box">
+          ${learnBodyHtml}
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <button class="btn btn-gray" onclick="renderHub()">Back to List</button>
+          <button class="btn btn-primary" onclick="renderQuiz()">Got It! Take the Quiz (${currentDay.quizzes.length} Questions) ✏️</button>
+        </div>
+      `;
+    }
+
+    function prevStoryPage() {
+      if (storyPageIdx > 0) {
+        storyPageIdx--;
+        renderPreLearn();
+      }
+    }
+
+    function nextStoryPage() {
+      if (storyPageIdx < currentDay.storyPages.length - 1) {
+        storyPageIdx++;
+        renderPreLearn();
+      }
+    }
+
+    function goStoryPage(idx) {
+      storyPageIdx = idx;
+      renderPreLearn();
+    }
+
+    function renderQuiz() {
+      const qObj = currentDay.quizzes[quizStepIdx];
+      const optsHtml = qObj.options.map((op, idx) => `
+        <button class="option-btn" onclick="checkQuiz(${idx})">${idx + 1}. ${op}</button>
+      `).join("");
+
+      const hintBtnLabel = currentDay.preLearnType === "schoolMap" ? "🗺️ Peek at Map" : "📖 Peek at Story";
+
+      let hintContentHtml = "";
+      if (currentDay.preLearnType === "schoolMap") {
+        hintContentHtml = `<img src="${SCHOOL_MAP_IMG}" alt="School Map Hint" onerror="this.parentElement.innerHTML='<p>1st Floor: 1st Grade & Music Room / 2nd Floor: 2nd Grade & Art Room / 3rd Floor: 3rd Grade & Gym / 4th Floor: 4th Grade & Auditorium / 5th Floor: 5th Grade & Science Room / 6th Floor: 6th Grade & Cafeteria</p>';" />`;
+      } else {
+        hintContentHtml = currentDay.storyPages.map(p => `
+          <div style="text-align:left; padding:8px 4px; border-bottom:1px solid #E9ECEF;">
+            <strong>${p.emoji} ${p.topic}:</strong> <span style="font-size:0.9rem;">${p.text}</span>
+          </div>
+        `).join("");
+      }
+
+      mainEl.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h2 style="color:#1971C2;">DAY ${currentDay.day}. ${currentDay.title}</h2>
+          <button class="btn btn-gray" onclick="renderPreLearn()">← Review Lesson</button>
+        </div>
+        ${renderStepper("practice")}
+        <div class="guide-box">
+          ${renderMungAvatar()}
+          <div class="guide-text">
+            <h3>Mung Teacher's Check-Up Quiz</h3>
+            <p>Remember what you just learned and choose the best answer!</p>
+          </div>
+        </div>
+        <div class="quiz-card">
+          <div class="quiz-header-row">
+            <span class="pill" style="background:var(--sky-light);">Question ${quizStepIdx + 1} / ${currentDay.quizzes.length}</span>
+            <button class="btn btn-yellow" style="padding:6px 12px; font-size:0.85rem;" onclick="toggleHintDrawer()">${hintBtnLabel}</button>
+          </div>
+          <div class="quiz-q">Q${quizStepIdx + 1}. ${qObj.q}</div>
+          <div class="options-list">${optsHtml}</div>
+          <div id="quizFeedback" class="feedback-box"></div>
+          <div id="hintDrawer" class="hint-drawer">${hintContentHtml}</div>
+        </div>
+      `;
+    }
+
+    function toggleHintDrawer() {
+      const drawer = document.getElementById("hintDrawer");
+      if (!drawer) return;
+      drawer.style.display = drawer.style.display === "block" ? "none" : "block";
+    }
+
+    function checkQuiz(selected) {
+      const qObj = currentDay.quizzes[quizStepIdx];
+      const fb = document.getElementById("quizFeedback");
+      fb.style.display = "block";
+
+      if (selected === qObj.answer) {
+        fb.className = "feedback-box feedback-correct";
+        const isLast = quizStepIdx === currentDay.quizzes.length - 1;
+        fb.innerHTML = `
+          <div>🐶 Mung Teacher: "${qObj.correctMsg}"</div>
+          <div style="margin-top:10px;">
+            <button class="btn btn-mint" onclick="${isLast ? 'completeDay()' : 'nextQuiz()'}">
+              ${isLast ? 'Finish Mission & Get Star ⭐' : 'Next Question →'}
+            </button>
+          </div>
+        `;
+      } else {
+        fb.className = "feedback-box feedback-wrong";
+        fb.innerHTML = `🐶 Mung Teacher: "${qObj.wrongMsg}"`;
+      }
+    }
+
+    function nextQuiz() {
+      quizStepIdx++;
+      renderQuiz();
+    }
+
+    function completeDay() {
+      if (!state.completedDays.includes(currentDay.day)) {
+        state.completedDays.push(currentDay.day);
+        saveState();
+      }
+      updateHeader();
+      mainEl.innerHTML = `
+        <div style="text-align:center; margin:auto; padding:16px;">
+          <div style="font-size:4rem; margin-bottom:8px;">${currentDay.badgeIcon}</div>
+          <h2 style="font-size:1.9rem; color:#2B8A3E; margin-bottom:8px;">DAY ${currentDay.day} Complete!</h2>
+          <p style="font-size:1.08rem; margin-bottom:16px;">
+            You earned the <strong>[${currentDay.badgeName}]</strong> badge and a shiny star ⭐!
+          </p>
+          <div class="guide-box" style="text-align:left;">
+            ${renderMungAvatar()}
+            <div class="guide-text">
+              <h3>Mung Teacher's Praise</h3>
+              <p>Great job, ${state.studentName}! Small experiences add up to big confidence. Let's go on the next adventure together!</p>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="renderHub()">Choose Another Adventure 🏠</button>
+        </div>
+      `;
+    }
+
+    function showRecords() {
+      const badgesHtml = curriculum.map(c => {
+        const earned = state.completedDays.includes(c.day);
+        return `
+          <div class="badge-item ${earned ? '' : 'locked'}">
+            <div style="font-size:2.3rem; margin-bottom:6px;">${c.badgeIcon}</div>
+            <div class="fredoka" style="font-size:0.98rem;">${c.badgeName}</div>
+            <div style="font-size:0.8rem; color:#5C6B73; margin-top:4px;">${earned ? 'Earned ⭐' : 'Locked'}</div>
+          </div>
+        `;
+      }).join("");
+
+      mainEl.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <h2 style="color:#1971C2;">🏆 ${state.studentName}'s Learning Record</h2>
+          <button class="btn btn-gray" onclick="renderHub()">← Home</button>
+        </div>
+        <div class="guide-box">
+          ${renderMungAvatar()}
+          <div class="guide-text">
+            <h3>Mung Teacher's Progress Report</h3>
+            <p>You have collected <strong>${state.completedDays.length} star(s)</strong> so far! Collect all 5 stars to become a Forest Elementary School Master!</p>
+          </div>
+        </div>
+        <h3>Earned Badges</h3>
+        <div class="record-grid">${badgesHtml}</div>
+        <div style="margin-top:20px; text-align:right;">
+          <button class="btn btn-gray" onclick="resetProgress()">Reset Progress</button>
+        </div>
+      `;
+    }
+
+    function resetProgress() {
+      if (confirm("Reset your learning progress and explorer name?")) {
+        localStorage.removeItem("forestSchoolStateEnV2");
+        state = { studentName: "", completedDays: [] };
+        renderStartScreen();
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
